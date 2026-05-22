@@ -1,0 +1,5 @@
+# Ignore all log files
+*.log
+
+# But keep an exception for this specific log file
+!GoogleService-Info.plist
