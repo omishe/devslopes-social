@@ -78,6 +78,9 @@
                                         <integer key="value" value="75"/>
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="facebookBtnTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="uFM-vN-l4S"/>
+                                </connections>
                             </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="MeC-4Q-8q9">
                                 <rect key="frame" x="30" y="538" width="333" height="136.66666666666663"/>
@@ -92,7 +95,7 @@
                                         <rect key="frame" x="0.0" y="49" width="333" height="34"/>
                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.87" colorSpace="custom" customColorSpace="displayP3"/>
                                         <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="18"/>
-                                        <textInputTraits key="textInputTraits"/>
+                                        <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
                                     </textField>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YGm-TE-GUs" customClass="FancyBtn" customModule="Devslopes_Social" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="98" width="333" height="38.666666666666657"/>
@@ -104,6 +107,9 @@
                                             <fontDescription key="titleFontDescription" name="Avenir-Book" family="Avenir" pointSize="18"/>
                                             <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                         </buttonConfiguration>
+                                        <connections>
+                                            <action selector="signInTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="gFx-HI-dZL"/>
+                                        </connections>
                                     </button>
                                 </subviews>
                             </stackView>
@@ -128,6 +134,10 @@
                             <constraint firstItem="MeC-4Q-8q9" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="30" id="ztM-a0-KgP"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="emailField" destination="bXG-PC-LpF" id="uny-iO-vyv"/>
+                        <outlet property="pwdField" destination="G51-qq-0D0" id="Ys5-Sb-qCH"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>

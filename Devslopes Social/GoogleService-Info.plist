@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyCpikXNRC7gsUX4WVVDZ0-8hXYRXMw3vrY</string>
+	<string>AIzaSyDJE_mN9-Mf6oVFYwSFDrYBnE9rwZY946w</string>
 	<key>GCM_SENDER_ID</key>
-	<string>70694897110</string>
+	<string>799929231114</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>mx.gamepad.devslopes-social</string>
+	<string>mx.gamepad.Devslopes-Social</string>
 	<key>PROJECT_ID</key>
-	<string>devslopes-social-b1556</string>
+	<string>devslopes-social-3121d</string>
 	<key>STORAGE_BUCKET</key>
-	<string>devslopes-social-b1556.firebasestorage.app</string>
+	<string>devslopes-social-3121d.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:70694897110:ios:e7977fcfc032d3a6721077</string>
+	<string>1:799929231114:ios:99a2c0266a08b00ce2bcf3</string>
 </dict>
 </plist>
