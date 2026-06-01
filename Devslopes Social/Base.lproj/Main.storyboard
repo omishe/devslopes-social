@@ -17,7 +17,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BkA-dt-Bm7" customClass="FancyView" customModule="Devslopes_Social" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="118" width="393" height="150"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="150"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="devslopes-logo" translatesAutoresizingMaskIntoConstraints="NO" id="7Og-AQ-lWf">
                                         <rect key="frame" x="121.66666666666669" y="28" width="150" height="94"/>
@@ -34,7 +34,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fBb-pF-Soy">
-                                <rect key="frame" x="0.0" y="709" width="393" height="75"/>
+                                <rect key="frame" x="0.0" y="743" width="393" height="75"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="If you have´nt signed before. An account will be created automatically for you" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="D7e-jm-Zo3">
                                         <rect key="frame" x="8" y="8" width="377" height="59"/>
@@ -53,7 +53,7 @@
                                 </constraints>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Choose a sign in method" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="meY-rd-mT0">
-                                <rect key="frame" x="0.0" y="288" width="393" height="20"/>
+                                <rect key="frame" x="0.0" y="229" width="393" height="20"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="20" id="34j-4V-8z4"/>
                                 </constraints>
@@ -62,11 +62,10 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UJB-Kb-OBm" customClass="RoundedBtn" customModule="Devslopes_Social" customModuleProvider="target">
-                                <rect key="frame" x="121.66666666666669" y="348" width="150" height="150"/>
+                                <rect key="frame" x="196.66666666666666" y="289" width="0.0" height="150"/>
                                 <color key="backgroundColor" red="0.17407225069999999" green="0.3935546875" blue="0.9638671875" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="150" id="AQd-ec-bcr"/>
-                                    <constraint firstAttribute="width" constant="150" id="c9a-4Y-4FY"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
@@ -83,7 +82,7 @@
                                 </connections>
                             </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="MeC-4Q-8q9">
-                                <rect key="frame" x="30" y="538" width="333" height="136.66666666666663"/>
+                                <rect key="frame" x="30" y="479.00000000000006" width="333" height="136.66666666666669"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Email address" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="bXG-PC-LpF" customClass="FancyField" customModule="Devslopes_Social" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="0.0" width="333" height="34"/>
@@ -134,19 +133,245 @@
                             <constraint firstItem="MeC-4Q-8q9" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="30" id="ztM-a0-KgP"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="p2U-tg-Cgg"/>
                     <connections>
                         <outlet property="emailField" destination="bXG-PC-LpF" id="uny-iO-vyv"/>
                         <outlet property="pwdField" destination="G51-qq-0D0" id="Ys5-Sb-qCH"/>
+                        <segue destination="QMV-Jv-uzL" kind="presentation" identifier="goToFeed" modalPresentationStyle="fullScreen" id="Tue-Pp-ntx"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="139.69465648854961" y="130.98591549295776"/>
         </scene>
+        <!--FeedVC-->
+        <scene sceneID="zFk-ER-1zT">
+            <objects>
+                <viewController id="QMV-Jv-uzL" customClass="FeedVC" customModule="Devslopes_Social" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="7ZI-v0-DAK"/>
+                        <viewControllerLayoutGuide type="bottom" id="NzC-uk-X0O"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="Ipz-47-Leq">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VFG-0r-q34" customClass="FancyView" customModule="Devslopes_Social" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="59" width="393" height="65"/>
+                                <subviews>
+                                    <imageView contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sign-out" translatesAutoresizingMaskIntoConstraints="NO" id="AS1-07-xUi">
+                                        <rect key="frame" x="16" y="20" width="45" height="38"/>
+                                        <gestureRecognizers/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="38" id="mtj-LP-q9G"/>
+                                            <constraint firstAttribute="width" constant="45" id="nUo-cc-IO4"/>
+                                        </constraints>
+                                        <connections>
+                                            <outletCollection property="gestureRecognizers" destination="YVa-BA-kiI" appends="YES" id="bFC-fR-wNd"/>
+                                        </connections>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Feed" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0kg-oc-MOB">
+                                        <rect key="frame" x="167" y="21.333333333333325" width="59.333333333333343" height="35.666666666666657"/>
+                                        <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="26"/>
+                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" red="0.0" green="0.73725490199999999" blue="0.83137254900000002" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="65" id="5XY-FX-NUh"/>
+                                    <constraint firstItem="AS1-07-xUi" firstAttribute="leading" secondItem="VFG-0r-q34" secondAttribute="leading" constant="16" id="Oa0-pP-kye"/>
+                                    <constraint firstItem="0kg-oc-MOB" firstAttribute="centerY" secondItem="AS1-07-xUi" secondAttribute="centerY" id="QdK-YN-iSo"/>
+                                    <constraint firstItem="0kg-oc-MOB" firstAttribute="centerX" secondItem="VFG-0r-q34" secondAttribute="centerX" id="a3A-af-IDn"/>
+                                    <constraint firstItem="AS1-07-xUi" firstAttribute="top" secondItem="VFG-0r-q34" secondAttribute="top" constant="20" id="dAA-ES-CI4"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KYQ-pg-kQP" customClass="FancyView" customModule="Devslopes_Social" customModuleProvider="target">
+                                <rect key="frame" x="16" y="140" width="361" height="65"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="5Qy-3v-sNf">
+                                        <rect key="frame" x="8" y="8" width="345" height="49"/>
+                                        <subviews>
+                                            <imageView contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="add-image" translatesAutoresizingMaskIntoConstraints="NO" id="NGi-AA-XhN" customClass="CircleView" customModule="Devslopes_Social" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="0.0" width="49" height="49"/>
+                                                <color key="backgroundColor" red="0.0" green="0.51372549020000002" blue="0.56078431370000004" alpha="1" colorSpace="calibratedRGB"/>
+                                                <gestureRecognizers/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="49" id="e0J-Ye-eiY"/>
+                                                    <constraint firstAttribute="width" constant="49" id="lec-fl-ahQ"/>
+                                                </constraints>
+                                            </imageView>
+                                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Add a caption" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="1se-WG-e19" customClass="FancyField" customModule="Devslopes_Social" customModuleProvider="target">
+                                                <rect key="frame" x="59" y="0.0" width="227" height="49"/>
+                                                <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="18"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ogB-r0-xi0" customClass="RoundBtn" customModule="Devslopes_Social" customModuleProvider="target">
+                                                <rect key="frame" x="296" y="0.0" width="49" height="49"/>
+                                                <color key="backgroundColor" red="0.86666666670000003" green="0.17254901959999999" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="49" id="0En-oA-g9T"/>
+                                                    <constraint firstAttribute="width" constant="49" id="xeG-2P-ahD"/>
+                                                </constraints>
+                                                <state key="normal" image="add-post"/>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="5Qy-3v-sNf" firstAttribute="leading" secondItem="KYQ-pg-kQP" secondAttribute="leading" constant="8" id="CHd-so-qy8"/>
+                                    <constraint firstItem="5Qy-3v-sNf" firstAttribute="top" secondItem="KYQ-pg-kQP" secondAttribute="top" constant="8" id="Dy4-1b-yiz"/>
+                                    <constraint firstAttribute="trailing" secondItem="5Qy-3v-sNf" secondAttribute="trailing" constant="8" id="HaC-dX-2Je"/>
+                                    <constraint firstAttribute="height" constant="65" id="NDK-y1-EVE"/>
+                                    <constraint firstAttribute="bottom" secondItem="5Qy-3v-sNf" secondAttribute="bottom" constant="8" id="mH3-RQ-bPK"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="339" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="OeW-IO-1Wb">
+                                <rect key="frame" x="0.0" y="213" width="393" height="605"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="PostCell" rowHeight="339" id="fip-jd-Odx" customClass="PostCell" customModule="Devslopes_Social" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="339"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="fip-jd-Odx" id="WJT-bT-WO3">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="339"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dyp-s9-wiJ" customClass="FancyView" customModule="Devslopes_Social" customModuleProvider="target">
+                                                    <rect key="frame" x="16" y="8" width="361" height="323"/>
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rPI-tw-l1I">
+                                                            <rect key="frame" x="8" y="8" width="345" height="277"/>
+                                                            <subviews>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0gA-Ca-TJm">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="345" height="60"/>
+                                                                    <subviews>
+                                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="profile" translatesAutoresizingMaskIntoConstraints="NO" id="VZB-fh-tPG" customClass="CircleView" customModule="Devslopes_Social" customModuleProvider="target">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="60" height="60"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="height" constant="60" id="C7v-Ku-2fu"/>
+                                                                                <constraint firstAttribute="width" constant="60" id="Soc-UH-p7M"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="MonkeyInJelly85" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6uh-kA-8aQ">
+                                                                            <rect key="frame" x="60" y="0.0" width="225" height="60"/>
+                                                                            <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="18"/>
+                                                                            <color key="textColor" red="0.86666666670000003" green="0.17254901959999999" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="empty-heart" translatesAutoresizingMaskIntoConstraints="NO" id="Zx5-ax-s4J">
+                                                                            <rect key="frame" x="285" y="0.0" width="60" height="60"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="height" constant="60" id="9ax-rS-9rG"/>
+                                                                                <constraint firstAttribute="width" constant="60" id="rZF-7C-pt7"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="placeholder" translatesAutoresizingMaskIntoConstraints="NO" id="PiE-dA-03b">
+                                                                    <rect key="frame" x="0.0" y="68" width="345" height="0.0"/>
+                                                                </imageView>
+                                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="q3F-uW-vf1">
+                                                                    <rect key="frame" x="0.0" y="76" width="345" height="201"/>
+                                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="r6j-j3-hgP"/>
+                                                                    </constraints>
+                                                                    <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                                </textView>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="4hH-x7-gq8">
+                                                            <rect key="frame" x="277" y="293" width="76" height="22"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Likes" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Cg-om-1vp">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="35.333333333333336" height="22"/>
+                                                                    <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="16"/>
+                                                                    <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.54000000000000004" colorSpace="calibratedRGB"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8888" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oPe-NX-0v8">
+                                                                    <rect key="frame" x="40.333333333333314" y="0.0" width="35.666666666666657" height="22"/>
+                                                                    <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="16"/>
+                                                                    <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.87" colorSpace="calibratedRGB"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="bottom" secondItem="4hH-x7-gq8" secondAttribute="bottom" constant="8" id="43Z-fk-wNq"/>
+                                                        <constraint firstItem="rPI-tw-l1I" firstAttribute="top" secondItem="dyp-s9-wiJ" secondAttribute="top" constant="8" id="JEp-Dk-8N8"/>
+                                                        <constraint firstItem="rPI-tw-l1I" firstAttribute="leading" secondItem="dyp-s9-wiJ" secondAttribute="leading" constant="8" id="KE0-3t-sEO"/>
+                                                        <constraint firstAttribute="trailing" secondItem="rPI-tw-l1I" secondAttribute="trailing" constant="8" id="Kgf-aZ-jID"/>
+                                                        <constraint firstItem="4hH-x7-gq8" firstAttribute="top" secondItem="rPI-tw-l1I" secondAttribute="bottom" constant="8" id="boF-lb-Nkq"/>
+                                                        <constraint firstAttribute="trailing" secondItem="4hH-x7-gq8" secondAttribute="trailing" constant="8" id="gax-L1-m7h"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <color key="backgroundColor" red="0.81176470590000005" green="0.84705882349999995" blue="0.86274509799999999" alpha="1" colorSpace="calibratedRGB"/>
+                                            <constraints>
+                                                <constraint firstItem="dyp-s9-wiJ" firstAttribute="top" secondItem="WJT-bT-WO3" secondAttribute="top" constant="8" id="9sA-X7-pfg"/>
+                                                <constraint firstAttribute="bottom" secondItem="dyp-s9-wiJ" secondAttribute="bottom" constant="8" id="CYK-no-zEi"/>
+                                                <constraint firstAttribute="trailing" secondItem="dyp-s9-wiJ" secondAttribute="trailing" constant="16" id="afN-cM-7hU"/>
+                                                <constraint firstItem="dyp-s9-wiJ" firstAttribute="leading" secondItem="WJT-bT-WO3" secondAttribute="leading" constant="16" id="yLU-dy-aNV"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="caption" destination="q3F-uW-vf1" id="Fkg-yR-CkD"/>
+                                            <outlet property="likesLbl" destination="oPe-NX-0v8" id="D6n-hx-hex"/>
+                                            <outlet property="postImage" destination="PiE-dA-03b" id="67a-Iq-yY8"/>
+                                            <outlet property="profileImage" destination="VZB-fh-tPG" id="dKl-do-zAl"/>
+                                            <outlet property="userNameLbl" destination="6uh-kA-8aQ" id="waM-tO-XvV"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rC9-rU-bad"/>
+                        <color key="backgroundColor" red="0.81176470590000005" green="0.84705882349999995" blue="0.86274509799999999" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="OeW-IO-1Wb" secondAttribute="trailing" id="Chc-Fo-USf"/>
+                            <constraint firstItem="VFG-0r-q34" firstAttribute="top" secondItem="rC9-rU-bad" secondAttribute="top" id="GFL-2A-im5"/>
+                            <constraint firstItem="NzC-uk-X0O" firstAttribute="top" secondItem="OeW-IO-1Wb" secondAttribute="bottom" id="LcY-rk-viA"/>
+                            <constraint firstAttribute="trailing" secondItem="VFG-0r-q34" secondAttribute="trailing" id="Nxy-3F-bDp"/>
+                            <constraint firstItem="KYQ-pg-kQP" firstAttribute="top" secondItem="VFG-0r-q34" secondAttribute="bottom" constant="16" id="Odi-Es-5U6"/>
+                            <constraint firstAttribute="trailing" secondItem="KYQ-pg-kQP" secondAttribute="trailing" constant="16" id="Rms-BK-KWk"/>
+                            <constraint firstItem="OeW-IO-1Wb" firstAttribute="leading" secondItem="Ipz-47-Leq" secondAttribute="leading" id="VID-vM-UDj"/>
+                            <constraint firstItem="KYQ-pg-kQP" firstAttribute="leading" secondItem="Ipz-47-Leq" secondAttribute="leading" constant="16" id="Xae-g1-v2J"/>
+                            <constraint firstItem="OeW-IO-1Wb" firstAttribute="top" secondItem="KYQ-pg-kQP" secondAttribute="bottom" constant="8" id="Z0o-6q-odh"/>
+                            <constraint firstItem="VFG-0r-q34" firstAttribute="leading" secondItem="Ipz-47-Leq" secondAttribute="leading" id="x8x-3F-YIO"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="XZA-I5-CAp"/>
+                    <connections>
+                        <outlet property="tableView" destination="OeW-IO-1Wb" id="sh6-0R-Kxe"/>
+                        <segue destination="BYZ-38-t0r" kind="presentation" identifier="goToSignIn" modalPresentationStyle="fullScreen" id="ouB-Hz-8Ca"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="1us-S2-zCx" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="YVa-BA-kiI">
+                    <connections>
+                        <action selector="signOutTapped:" destination="QMV-Jv-uzL" id="3Cq-j9-UdC"/>
+                    </connections>
+                </tapGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="925.60000000000002" y="138.98050974512745"/>
+        </scene>
     </scenes>
     <resources>
+        <image name="add-image" width="88" height="88"/>
+        <image name="add-post" width="88" height="88"/>
         <image name="devslopes-logo" width="150" height="94"/>
+        <image name="empty-heart" width="70" height="70"/>
         <image name="f" width="352" height="328"/>
+        <image name="placeholder" width="567" height="312"/>
+        <image name="profile" width="113" height="155"/>
+        <image name="sign-out" width="92" height="65"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
