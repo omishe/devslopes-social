@@ -16,12 +16,16 @@ class RoundedBtn: UIButton {
         layer.shadowOpacity = 0.8
         layer.shadowRadius = 5.0
         layer.shadowOffset = CGSize(width: 1.0, height: 1.0)
+        layer.cornerRadius = self.frame.size.width / 2
         imageView?.contentMode = .scaleAspectFit
+        clipsToBounds = true
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
         
-        layer.cornerRadius = self.frame.width / 2
+        layer.cornerRadius = self.frame.size.width / 2
+        clipsToBounds = true
     }
+    
 }

@@ -200,6 +200,9 @@
                                                     <constraint firstAttribute="height" constant="49" id="e0J-Ye-eiY"/>
                                                     <constraint firstAttribute="width" constant="49" id="lec-fl-ahQ"/>
                                                 </constraints>
+                                                <connections>
+                                                    <outletCollection property="gestureRecognizers" destination="PHw-Yi-PLm" appends="YES" id="I3i-Ge-9WD"/>
+                                                </connections>
                                             </imageView>
                                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Add a caption" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="1se-WG-e19" customClass="FancyField" customModule="Devslopes_Social" customModuleProvider="target">
                                                 <rect key="frame" x="59" y="0.0" width="227" height="49"/>
@@ -349,6 +352,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="XZA-I5-CAp"/>
                     <connections>
+                        <outlet property="imageAdd" destination="NGi-AA-XhN" id="8YN-79-CX2"/>
                         <outlet property="tableView" destination="OeW-IO-1Wb" id="sh6-0R-Kxe"/>
                         <segue destination="BYZ-38-t0r" kind="presentation" identifier="goToSignIn" modalPresentationStyle="fullScreen" id="ouB-Hz-8Ca"/>
                     </connections>
@@ -357,6 +361,11 @@
                 <tapGestureRecognizer id="YVa-BA-kiI">
                     <connections>
                         <action selector="signOutTapped:" destination="QMV-Jv-uzL" id="3Cq-j9-UdC"/>
+                    </connections>
+                </tapGestureRecognizer>
+                <tapGestureRecognizer id="PHw-Yi-PLm">
+                    <connections>
+                        <action selector="addImageTapped:" destination="QMV-Jv-uzL" id="XvE-tS-2Lu"/>
                     </connections>
                 </tapGestureRecognizer>
             </objects>
