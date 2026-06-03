@@ -13,6 +13,8 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
     
     
     @IBOutlet weak var tableView: UITableView!
+    
+    var posts = [Post]()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,7 +30,21 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
         
         DataService.ds.REF_POSTS.observe(.value, with: { (snapshot) in
             
-            print("OMISHE: Llega aqui \(snapshot.value!)")
+            if let snapshot = snapshot.children.allObjects as? [DataSnapshot]{
+                
+                for snap in snapshot {
+                    dump("SNAP: \(snap.value!)")
+                    
+                    if let postDict = snap.value as? Dictionary<String, Any> {
+                        
+                        let key = snap.key
+                        let post = Post(posteKey: key, postData: postDict)
+                        self.posts.append(post)
+                    }
+                }
+            }
+            
+            self.tableView.reloadData()
         })
     }
     
@@ -49,10 +65,13 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         
-        return 3
+        return posts.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        let post = posts[indexPath.row]
+        print("OMISHE: \(post.caption)")
         
         if let cell = tableView.dequeueReusableCell(withIdentifier: "PostCell") as? PostCell {
             return cell
