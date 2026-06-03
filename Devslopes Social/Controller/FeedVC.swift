@@ -7,6 +7,7 @@
 
 import UIKit
 import SwiftKeychainWrapper
+import FirebaseDatabase
 
 class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate {
     
@@ -24,6 +25,11 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
         
         tableView.delegate = self
         tableView.dataSource = self
+        
+        DataService.ds.REF_POSTS.observe(.value, with: { (snapshot) in
+            
+            print("OMISHE: Llega aqui \(snapshot.value!)")
+        })
     }
     
     @objc func dismissKeyboard(){
