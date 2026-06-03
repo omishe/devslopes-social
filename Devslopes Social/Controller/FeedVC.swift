@@ -71,13 +71,14 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let post = posts[indexPath.row]
-        print("OMISHE: \(post.caption)")
         
         if let cell = tableView.dequeueReusableCell(withIdentifier: "PostCell") as? PostCell {
+            
+            cell.configureCell(post: post)
             return cell
         }
         
-        return UITableViewCell()
+        return PostCell()
     }
     
     /*
