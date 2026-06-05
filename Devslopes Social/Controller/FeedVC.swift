@@ -8,7 +8,8 @@
 import Foundation
 import UIKit
 import SwiftKeychainWrapper
-import FirebaseDatabase
+import FirebaseStorage
+internal import FirebaseDatabase
 
 class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
@@ -17,9 +18,12 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
     
     @IBOutlet weak var imageAdd: CircleView!
     
+    @IBOutlet weak var captionField: FancyField!
+    
     var posts = [Post]()
     var imagePicker: UIImagePickerController!
     static var imageCache: NSCache<NSString, UIImage> = NSCache()
+    var imageSelected = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -74,6 +78,8 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
         performSegue(withIdentifier: "goToSignIn", sender: nil)
     }
     
+    
+    
     func numberOfSections(in tableView: UITableView) -> Int {
         return 1
     }
@@ -91,12 +97,10 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
             
             if let img = FeedVC.imageCache.object(forKey: post.imageUrl as NSString){
                 cell.configureCell(post: post, img: img)
-                return cell
             } else {
                 cell.configureCell(post: post)
-                return cell
             }
-            
+            return cell
         }
         
         return PostCell()
@@ -107,6 +111,7 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
         if let image = info[UIImagePickerController.InfoKey.editedImage] as? UIImage {
             
             imageAdd.image = image
+            imageSelected = true
         } else {
             print("OMISHE: A valid image wasn´t selected")
         }
@@ -115,6 +120,76 @@ class FeedVC: UIViewController, UITableViewDelegate, UITableViewDataSource, UITe
     }
     
     
+    @IBAction func postBtnTapped(_ sender: Any){
+        
+        view.endEditing(true)
+        
+        guard let caption = captionField.text, caption != "" else {
+            
+            print("OMISHE: caption must be entered")
+            return
+        }
+        
+        guard let img = imageAdd.image, imageSelected else {
+            
+            print("OMISHE: An image must be selected")
+            return
+        }
+        
+        if let imgData = img.jpegData(compressionQuality: 0.2){
+            
+            let imgUuid = UUID().uuidString
+            let metaData = StorageMetadata()
+            metaData.contentType = "image/jpeg"
+            
+            let storageRef = DataService.ds.REF_POST_IMAGES.child(imgUuid)
+            
+            storageRef.putData(imgData, metadata: metaData){
+                (metadata, error) in
+                
+                self.imageSelected = false
+                
+                if error != nil {
+                    print("OMISHE: Unable to upload image to Firebase storage")
+                } else {
+                    print("OMISHE: Successfully uploaded to Firebase storage")
+                    
+                    storageRef.downloadURL{ (url, error) in
+                        
+                        //dump("OMISHE: URL(\(url)")
+                        
+                        guard let downloadURL = url else {
+                            print("OMISHE: Error requesting downloadURL")
+                            return
+                        }
+                        
+                        let urlString = downloadURL.absoluteString
+                        
+                        self.postToFirebase(imgUrl: urlString)
+                    }
+                }
+            }
+        }
+    }
+    
+    func postToFirebase(imgUrl: String){
+        
+        let post: Dictionary<String, Any> = [
+            "caption": captionField.text!,
+            "imageUrl": imgUrl,
+            "likes": 0
+        ]
+        
+        let firebasePost = DataService.ds.REF_POSTS.childByAutoId()
+        firebasePost.setValue(post)
+        
+        captionField.text = ""
+        imageAdd.image = UIImage(named: "add-image")
+        
+        posts = []
+        
+        tableView.reloadData()
+    }
     
     /*
     // MARK: - Navigation

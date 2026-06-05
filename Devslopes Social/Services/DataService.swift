@@ -6,6 +6,8 @@
 //
 
 import Firebase
+import FirebaseStorage
+import SwiftKeychainWrapper
 
 let DB_BASE = Database.database().reference()
 let STORAGE_BASE = Storage.storage().reference()
@@ -19,7 +21,6 @@ class DataService {
     private var _REF_USERS = DB_BASE.child("users")
     private var _REF_POST_IMAGES = STORAGE_BASE.child("post-pics")
     
-    
     var REF_BASE: DatabaseReference {
         return _REF_BASE
     }
@@ -30,6 +31,13 @@ class DataService {
     
     var REF_USERS: DatabaseReference {
         return  _REF_USERS
+    }
+    
+    var REF_USER_CURRENT: DatabaseReference {
+        
+        let uuid = KeychainWrapper.standard.string(forKey: KEY_ID)
+        let user = REF_USERS.child(uuid!)
+        return user
     }
     
     var REF_POST_IMAGES: StorageReference {

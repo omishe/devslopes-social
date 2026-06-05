@@ -62,10 +62,11 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleAspectFit" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UJB-Kb-OBm" customClass="RoundedBtn" customModule="Devslopes_Social" customModuleProvider="target">
-                                <rect key="frame" x="196.66666666666666" y="289" width="0.0" height="150"/>
+                                <rect key="frame" x="121.66666666666669" y="289" width="150" height="150"/>
                                 <color key="backgroundColor" red="0.17407225069999999" green="0.3935546875" blue="0.9638671875" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="150" id="AQd-ec-bcr"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="BhR-fp-cLk"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
@@ -209,7 +210,7 @@
                                                 <fontDescription key="fontDescription" name="Avenir-Book" family="Avenir" pointSize="18"/>
                                                 <textInputTraits key="textInputTraits"/>
                                             </textField>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ogB-r0-xi0" customClass="RoundBtn" customModule="Devslopes_Social" customModuleProvider="target">
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ogB-r0-xi0" customClass="RoundedBtn" customModule="Devslopes_Social" customModuleProvider="target">
                                                 <rect key="frame" x="296" y="0.0" width="49" height="49"/>
                                                 <color key="backgroundColor" red="0.86666666670000003" green="0.17254901959999999" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                                                 <constraints>
@@ -217,6 +218,9 @@
                                                     <constraint firstAttribute="width" constant="49" id="xeG-2P-ahD"/>
                                                 </constraints>
                                                 <state key="normal" image="add-post"/>
+                                                <connections>
+                                                    <action selector="postBtnTapped:" destination="QMV-Jv-uzL" eventType="touchUpInside" id="IXL-FU-Vl4"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                     </stackView>
@@ -326,6 +330,7 @@
                                         </tableViewCellContentView>
                                         <connections>
                                             <outlet property="caption" destination="q3F-uW-vf1" id="Fkg-yR-CkD"/>
+                                            <outlet property="likeImg" destination="Zx5-ax-s4J" id="JDr-Rt-5Az"/>
                                             <outlet property="likesLbl" destination="oPe-NX-0v8" id="D6n-hx-hex"/>
                                             <outlet property="postImage" destination="PiE-dA-03b" id="67a-Iq-yY8"/>
                                             <outlet property="profileImage" destination="VZB-fh-tPG" id="dKl-do-zAl"/>
@@ -352,6 +357,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="XZA-I5-CAp"/>
                     <connections>
+                        <outlet property="captionField" destination="1se-WG-e19" id="Y9C-ap-OQM"/>
                         <outlet property="imageAdd" destination="NGi-AA-XhN" id="8YN-79-CX2"/>
                         <outlet property="tableView" destination="OeW-IO-1Wb" id="sh6-0R-Kxe"/>
                         <segue destination="BYZ-38-t0r" kind="presentation" identifier="goToSignIn" modalPresentationStyle="fullScreen" id="ouB-Hz-8Ca"/>
